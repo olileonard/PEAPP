@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTEC Sport Unit 1 Revision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">BTEC SPORT</h1>
+            <p class="subtitle">Unit 1 Revision Platform</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Stats Dashboard -->
+            <section id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-answered">0</div>
+                        <div class="stat-label">Questions Answered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="topics-started">0</div>
+                        <div class="stat-label">Topics Started</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="streak">0</div>
+                        <div class="stat-label">Day Streak 🔥</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="showTopics()">
+                        <span class="btn-icon">📚</span>
+                        <span class="btn-text">Browse Topics</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="quickPractice()">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Quick Practice</span>
+                    </button>
+                    <button class="btn btn-danger" onclick="focusWeaknesses()">
+                        <span class="btn-icon">🎯</span>
+                        <span class="btn-text">Focus on Weaknesses</span>
+                    </button>
+                    <button class="btn btn-success" onclick="dueReview()">
+                        <span class="btn-icon">📅</span>
+                        <span class="btn-text">Due for Review</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Topics List -->
+            <section id="topics-section" class="section">
+                <div class="section-header">
+                    <button class="btn-back" onclick="showDashboard()">← Back</button>
+                    <h2>Select Topics</h2>
+                </div>
+                <div id="topics-container" class="topics-container"></div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-section" class="section">
+                <div class="quiz-header">
+                    <button class="btn-back" onclick="exitQuiz()">← Exit Quiz</button>
+                    <div class="progress-info">
+                        <span id="question-progress">Question 1 of 5</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-content">
+                    <div class="question-card">
+                        <div class="question-difficulty" id="question-difficulty">Medium</div>
+                        <h3 class="question-text" id="question-text">Question will appear here</h3>
+                        <div id="answer-options" class="answer-options"></div>
+                        <div class="quiz-actions">
+                            <button id="submit-btn" class="btn btn-primary btn-large" onclick="submitAnswer()" style="display: none;">
+                                Submit Answer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="section">
+                <div class="results-card">
+                    <h2 class="results-title">Quiz Complete!</h2>
+                    <div class="results-score">
+                        <div class="score-circle">
+                            <span class="score-value" id="final-score">0/0</span>
+                            <span class="score-label">Score</span>
+                        </div>
+                    </div>
+                    <div class="results-accuracy">
+                        <span class="accuracy-label">Accuracy:</span>
+                        <span class="accuracy-value" id="final-accuracy">0%</span>
+                    </div>
+                    <div class="results-message" id="results-message"></div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="retryQuiz()">Practice Again</button>
+                        <button class="btn btn-secondary" onclick="showDashboard()">Return Home</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal">
+        <div class="modal-content">
+            <div class="feedback-header" id="feedback-header">
+                <span class="feedback-icon" id="feedback-icon">✓</span>
+                <h3 class="feedback-title" id="feedback-title">Correct!</h3>
+            </div>
+            <div class="feedback-body">
+                <p class="feedback-text" id="feedback-text">Explanation goes here</p>
+            </div>
+            <button class="btn btn-primary btn-large" onclick="nextQuestion()">Next Question</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
